@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Educação Financeira — Organização Salarial</title>
+    <link rel="icon" type="image/png" href="icon.png">
+    <link rel="stylesheet" href="style.css">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Cabeçalho -->
+    <header>
+        <div class="container">
+            <div class="header-title-container">
+                <img src="icon.png" alt="Logo" class="header-logo">
+                <h1>Educação Financeira — Organização Salarial</h1>
+            </div>
+            <nav>
+                <ul class="menu">
+                    <li><a href="#inicio" class="menu-link">Início</a></li>
+                    <li><a href="#calculadora" class="menu-link">Calculadora Salarial</a></li>
+                    <li><a href="#dicas" class="menu-link">Dicas Financeiras</a></li>
+                    <li><a href="#sobre" class="menu-link">Sobre</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Seção Início -->
+    <section id="inicio" class="hero">
+        <div class="container">
+            <h2>Organize seu salário de forma inteligente</h2>
+            <p>Descubra como dividir seu salário de maneira equilibrada e alcançar seus objetivos financeiros.</p>
+            <a href="#calculadora" class="btn-primary">Começar Agora</a>
+        </div>
+    </section>
+
+    <!-- Seção Calculadora Salarial -->
+    <section id="calculadora" class="calculadora-section">
+        <div class="container">
+            <h2>Calculadora Salarial</h2>
+            <p class="section-description">Digite seu salário e descubra como organizá-lo de forma inteligente:</p>
+            
+            <div class="calculadora-container">
+                <div class="input-group">
+                    <label for="salario">Salário Mensal (R$)</label>
+                    <input 
+                        type="number" 
+                        id="salario" 
+                        placeholder="Digite seu salário"
+                        min="0"
+                        step="0.01"
+                    >
+                    <button id="calcular" class="btn-calcular">Calcular</button>
+                </div>
+
+                <!-- Resultados -->
+                <div id="resultados" class="resultados-container" style="display: none;">
+                    <div class="cards-grid">
+                        <div class="card card-necessidades">
+                            <div class="card-icon">🏠</div>
+                            <h3>Necessidades Básicas</h3>
+                            <p class="card-percent">50%</p>
+                            <p class="card-value" id="necessidades">R$ 0,00</p>
+                            <p class="card-desc">Aluguel, luz, água, comida, transporte</p>
+                        </div>
+
+                        <div class="card card-economia">
+                            <div class="card-icon">💰</div>
+                            <h3>Economia / Reserva</h3>
+                            <p class="card-percent">20%</p>
+                            <p class="card-value" id="economia">R$ 0,00</p>
+                            <p class="card-desc">Reserva de emergência</p>
+                        </div>
+
+                        <div class="card card-educacao">
+                            <div class="card-icon">📚</div>
+                            <h3>Educação / Cursos</h3>
+                            <p class="card-percent">15%</p>
+                            <p class="card-value" id="educacao">R$ 0,00</p>
+                            <p class="card-desc">Investimento em conhecimento</p>
+                        </div>
+
+                        <div class="card card-lazer">
+                            <div class="card-icon">🎮</div>
+                            <h3>Lazer</h3>
+                            <p class="card-percent">10%</p>
+                            <p class="card-value" id="lazer">R$ 0,00</p>
+                            <p class="card-desc">Entretenimento e diversão</p>
+                        </div>
+
+                        <div class="card card-doacoes">
+                            <div class="card-icon">❤️</div>
+                            <h3>Doações / Caridade</h3>
+                            <p class="card-percent">5%</p>
+                            <p class="card-value" id="doacoes">R$ 0,00</p>
+                            <p class="card-desc">Ajuda ao próximo</p>
+                        </div>
+                    </div>
+
+                    <!-- Gráfico de Pizza -->
+                    <div class="grafico-container">
+                        <canvas id="graficoPizza"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Dicas Financeiras -->
+    <section id="dicas" class="dicas-section">
+        <div class="container">
+            <h2>Dicas Financeiras</h2>
+            <p class="section-description">Dicas práticas para melhorar sua saúde financeira:</p>
+            
+            <div class="dicas-grid">
+                <div class="dica-card">
+                    <div class="dica-icon">💾</div>
+                    <h3>Separe primeiro a economia</h3>
+                    <p>Separe primeiro a economia, depois gaste. Isso garante que você sempre estará guardando dinheiro.</p>
+                </div>
+
+                <div class="dica-card">
+                    <div class="dica-icon">🛑</div>
+                    <h3>Evite compras por impulso</h3>
+                    <p>Pense bem antes de comprar. Pergunte-se se realmente precisa daquele item antes de gastar.</p>
+                </div>
+
+                <div class="dica-card">
+                    <div class="dica-icon">📝</div>
+                    <h3>Anote todos os gastos</h3>
+                    <p>Anote todos os gastos do mês. O controle é fundamental para entender para onde vai seu dinheiro.</p>
+                </div>
+
+                <div class="dica-card">
+                    <div class="dica-icon">🏦</div>
+                    <h3>Tenha uma reserva de emergência</h3>
+                    <p>Tenha uma reserva de emergência equivalente a pelo menos 6 meses de gastos essenciais.</p>
+                </div>
+
+                <div class="dica-card">
+                    <div class="dica-icon">📊</div>
+                    <h3>Monitore seu orçamento</h3>
+                    <p>Revise mensalmente seus gastos e ajuste conforme necessário para manter o equilíbrio financeiro.</p>
+                </div>
+
+                <div class="dica-card">
+                    <div class="dica-icon">🎯</div>
+                    <h3>Defina metas financeiras</h3>
+                    <p>Estabeleça objetivos claros e trabalhe para alcançá-los, seja uma viagem, compra ou investimento.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Sobre -->
+    <section id="sobre" class="sobre-section">
+        <div class="container">
+            <h2>Sobre</h2>
+            <div class="sobre-content">
+                <p>
+                    A educação financeira é fundamental para alcançar a independência e estabilidade financeira. 
+                    Muitas pessoas enfrentam dificuldades porque não sabem como organizar seus recursos de forma 
+                    eficiente e equilibrada.
+                </p>
+                <p>
+                    A divisão inteligente do salário é uma estratégia comprovada que ajuda no controle financeiro 
+                    pessoal. Ao separar o dinheiro em categorias específicas (necessidades, economia, educação, 
+                    lazer e doações), você garante que todas as áreas importantes da sua vida sejam contempladas, 
+                    evitando gastos descontrolados e promovendo o crescimento financeiro sustentável.
+                </p>
+                <p>
+                    Este site foi criado para ajudá-lo a visualizar e planejar a distribuição do seu salário de 
+                    forma prática e intuitiva. Use a calculadora para entender como seu dinheiro pode ser dividido 
+                    e comece a aplicar esses princípios na sua vida financeira hoje mesmo!
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rodapé -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Educação Financeira — Organização Salarial. Todos os direitos reservados.</p>
+            <p class="footer-subtitle">Desenvolvido para ajudar você a alcançar seus objetivos financeiros.</p>
+            <p class="footer-author">Produzido por Pedro Vinicyus</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
